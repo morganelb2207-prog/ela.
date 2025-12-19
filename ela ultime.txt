@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELA - Système Élite</title>
+    
+    <!-- 1. Tailwind CSS (Pour le design) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. FontAwesome (Pour les icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 3. Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 4. Vos Styles Personnalisés et Animations -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Effet Aurore Boréale en fond */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(76, 29, 149, 0.15), transparent 50%),
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.1), transparent 50%),
+                radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.1), transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Animation du Texte Gradient */
+        .text-gradient-animated {
+            background: linear-gradient(to right, #818cf8, #c084fc, #818cf8);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradient 3s linear infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Animation Shine sur le bouton */
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 3s infinite;
+        }
+
+        /* Grille de fond subtile */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(128,128,128,0.05) 1px, transparent 1px),
+                            linear-gradient(to bottom, rgba(128,128,128,0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+    
+    <!-- Configuration Tailwind pour les couleurs personnalisées -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-white selection:text-black flex flex-col min-h-screen">
+
+    <div class="aurora-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-xl border-b border-white/5 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center relative">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold tracking-tighter text-white hover:opacity-80 transition-opacity z-50 relative">
+                ELA.
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <!-- LIEN VERS LE PAIEMENT (STRIPE OU CHECKOUT) -->
+                <a href="#checkout-section" class="flex items-center gap-2 text-sm font-bold text-white hover:text-indigo-400 transition-colors group">
+                    <span>Accès Membre</span> <i class="fas fa-arrow-right text-xs transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white z-50 relative p-2 focus:outline-none">
+                <i class="fas fa-bars text-xl transition-all duration-300" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 backdrop-blur-3xl z-40 flex flex-col items-center justify-center space-y-8 transition-all duration-300 opacity-0 pointer-events-none md:hidden">
+            <a href="#" class="mobile-link text-3xl font-bold text-white">Accueil</a>
+            <a href="#checkout-section" class="mobile-link text-3xl font-bold text-white">Accès Membre</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative flex-grow flex flex-col justify-center items-center text-center px-4 pt-32 pb-20">
+        <div class="relative flex-grow flex flex-col justify-center items-center text-center px-4 pt-32 pb-20">
+            <div class="mb-8 relative group cursor-default animate-fade-in-up">
+                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                <div class="relative px-6 py-2 bg-black border border-white/10 rounded-full flex items-center gap-3">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-300">Système Mis à jour • V2.4</span>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl lg:text-9xl font-bold text-white mb-8 tracking-tighter leading-[0.9] animate-fade-in-up" style="animation-delay: 0.1s;">
+                JOUER.<br /><span class="text-white/30">GAGNER.</span><br /><span class="text-gradient-animated">DOMINER.</span>
+            </h1>
+            
+            <div class="max-w-2xl mx-auto mb-10 space-y-4 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <p class="text-lg md:text-xl text-gray-400 font-light leading-relaxed">
+                    Le système est truqué. Vous le savez. 99% de la population joue selon des règles conçues pour les faire perdre.
+                </p>
+                <p class="text-base md:text-lg text-indigo-300/80 font-medium leading-relaxed px-4 py-2 bg-indigo-500/5 rounded-lg border border-indigo-500/10 inline-block backdrop-blur-sm">
+                    <i class="fas fa-terminal mr-2 text-xs"></i>
+                    ELA n'est pas une formation. C'est l'anomalie. Le glitch qui vous permet de contourner les barrières financières en 2025.
+                </p>
+            </div>
+
+            <!-- BOUTON D'APPEL À L'ACTION PRINCIPAL -->
+            <a href="#checkout-section" class="shimmer animate-fade-in-up group relative w-full max-w-md bg-white hover:bg-gray-100 border border-white/50 text-black py-5 rounded-full font-bold text-lg overflow-hidden flex items-center justify-center shadow-[0_0_40px_rgba(255,255,255,0.15)] transition-all transform hover:scale-[1.02]" style="animation-delay: 0.3s;">
+                <span class="relative flex items-center justify-center gap-3 tracking-tight">
+                    <span class="absolute -top-1 -right-4 text-yellow-500 text-[10px] animate-pulse">
+                        <i class="fas fa-bolt"></i>
+                    </span>
+                    <i class="fas fa-unlock-alt text-indigo-600 text-sm"></i>
+                    INFILTRER LE SYSTÈME MAINTENANT <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform text-sm"></i>
+                </span>
+            </a>
+            
+            <div class="mt-8 flex items-center gap-6 text-xs text-gray-500 font-medium animate-fade-in-up" style="animation-delay: 0.4s;">
+               <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-500"></i> Accès Immédiat</span>
+               <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-emerald-500"></i> Paiement Unique</span>
+               <span class="flex items-center gap-1.5"><i class="fas fa-user-secret text-emerald-500"></i> 100% Anonyme</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Social Proof / Trust Bar -->
+    <div class="py-8 border-y border-white/10 bg-black/50 overflow-hidden backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+            <p class="text-xs text-gray-600 uppercase tracking-widest font-bold">Ils utilisent le protocole ELA :</p>
+            <div class="flex items-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+                <i class="fab fa-stripe text-3xl"></i>
+                <i class="fab fa-aws text-3xl"></i>
+                <i class="fab fa-google text-2xl"></i>
+                <i class="fab fa-meta text-3xl"></i>
+                <i class="fas fa-rocket text-2xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- STORYTELLING -->
+    <section class="py-32 px-6 bg-[#020202] relative overflow-hidden border-b border-white/5">
+        <div class="absolute inset-0 bg-grid-pattern"></div>
+        <div class="absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-black to-transparent z-10"></div>
+        
+        <div class="max-w-5xl mx-auto relative z-20">
+            
+            <div class="flex flex-col md:flex-row justify-between items-end border-b border-white/10 pb-6 mb-12 gap-6">
+                 <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                        <span class="text-red-500 font-mono text-xs tracking-[0.2em] uppercase">Transmission Sécurisée</span>
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none">
+                        Rapport <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-600">Critique.</span>
+                    </h2>
+                 </div>
+                 <div class="text-left md:text-right space-y-1 opacity-50">
+                    <div class="text-gray-400 font-mono text-[10px] uppercase">ID: PROTOCOL-2025-DELTA</div>
+                    <div class="text-gray-400 font-mono text-[10px] uppercase">Cible: Classe Moyenne</div>
+                    <div class="text-red-500 font-mono text-[10px] uppercase font-bold">Status: En Effondrement</div>
+                 </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-7">
+                    <div class="prose prose-invert prose-lg max-w-none text-gray-400 leading-relaxed space-y-6">
+                        <p class="text-xl text-white font-medium border-l-2 border-red-500 pl-4">
+                            Pendant que vous lisez cette phrase, une IA vient d'effectuer le travail d'une semaine de votre temps en 4 secondes.
+                        </p>
+                        <p>
+                            Le système économique tel que vous le connaissez est mort. Il ne respire plus. La "classe moyenne" du business en ligne est en train d'être effacée de la carte, non pas par manque de compétence, mais par <strong class="text-white">obsolescence technologique</strong>.
+                        </p>
+                        <div class="bg-red-500/5 border border-red-500/10 rounded-lg p-4 text-sm font-mono text-red-400 flex items-start gap-3 mt-4">
+                            <i class="fas fa-exclamation-circle mt-1"></i>
+                            <div>
+                                <strong class="block mb-1 text-red-300">Alerte Système :</strong>
+                                La valeur du travail manuel tend vers zéro. Seule la capacité à piloter des systèmes (Leverage) conserve de la valeur.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 flex flex-col justify-center">
+                    <div class="bg-[#0A0A0A] border border-white/10 rounded-2xl p-1 relative overflow-hidden">
+                        
+                        <!-- THE OLD WAY -->
+                        <div class="p-6 border-b border-white/5 bg-gradient-to-r from-red-900/5 to-transparent relative opacity-70 grayscale hover:grayscale-0 transition-all">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-red-500">L'Ancien Monde</span>
+                                <i class="fas fa-arrow-trend-down text-red-500"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">L'Ouvrier du Web</h3>
+                            <ul class="space-y-2 text-xs text-gray-500">
+                                <li class="flex items-center gap-2"><i class="fas fa-times text-red-500/50"></i> Écrit ses emails à la main</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-times text-red-500/50"></i> Crée 1 contenu / jour</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-times text-red-500/50"></i> Épuisé, stressé, fauché</li>
+                            </ul>
+                        </div>
+
+                        <!-- THE NEW WAY -->
+                        <div class="p-6 bg-gradient-to-r from-indigo-900/20 to-transparent relative border-l-2 border-indigo-500">
+                             <div class="absolute top-0 right-0 px-2 py-1 bg-indigo-500 text-white text-[9px] font-bold uppercase tracking-wider rounded-bl-lg">
+                                 Protocole ELA
+                             </div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-400">Le Nouveau Monde</span>
+                                <i class="fas fa-arrow-trend-up text-indigo-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">L'Architecte IA</h3>
+                            <ul class="space-y-2 text-xs text-gray-300">
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-500"></i> Automatise 100% via Gemini 3</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-500"></i> Génère 500 contenus / jour</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-500"></i> Invisible, Rapide, Rentable</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- LES 3 PILIERS -->
+            <div class="grid md:grid-cols-3 gap-8 mt-20">
+                <div class="bg-[#080808] p-8 rounded-2xl border border-white/5 hover:border-red-500/30 transition-all group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-skull text-5xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">L'Obsolescence Immédiate</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Si vous tapez encore vos emails ou créez vos visuels manuellement en 2025, vous êtes déjà mort économiquement. ELA automatise 90% de votre exécution.
+                    </p>
+                </div>
+
+                <div class="bg-[#080808] p-8 rounded-2xl border border-white/5 hover:border-indigo-500/30 transition-all group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-network-wired text-5xl text-indigo-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">L'Asymétrie d'Information</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Ceux qui gagnent gros savent des choses que vous ignorez. Le réseau "Shadow Operators" vous donne accès aux failles du marché en temps réel.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-b from-indigo-900/20 to-black p-8 rounded-2xl border border-indigo-500/50 relative overflow-hidden shadow-lg shadow-indigo-500/10 flex flex-col justify-between">
+                    <div>
+                        <div class="absolute inset-0 bg-indigo-500/5 animate-pulse"></div>
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fas fa-key text-indigo-400"></i> La Clé Maîtresse
+                        </h3>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                            ELA vous donne l'infrastructure technique clé en main. Scripts Python & Prompts "Jailbreak".
+                        </p>
+                    </div>
+                    <a href="#checkout-section" class="w-full bg-white text-black font-bold py-3 px-4 rounded flex items-center justify-center gap-2 hover:bg-gray-200 transition-colors text-sm">
+                        Sécuriser mon accès <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presentation Section -->
+    <section class="py-24 px-6 relative z-10 bg-gradient-to-b from-[#000000] to-[#050505]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 animate-fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">Ce n'est pas juste un PDF. <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">C'est une arme nucléaire.</span></h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
+                La plupart des gens échouent car ils utilisent des outils du passé. ELA vous fournit l'infrastructure complète, technologique et stratégique, pour dominer votre marché sans pitié.
+            </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 md:gap-12 max-w-5xl mx-auto">
+                <!-- Feature 1 -->
+                <div class="group relative rounded-3xl bg-gradient-to-b from-white/10 to-white/0 p-px hover:from-indigo-500/50 transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-b from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
+                    <div class="relative h-full bg-[#050505] rounded-[23px] p-8 md:p-10 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 blur-[80px] rounded-full -mr-20 -mt-20 group-hover:bg-indigo-600/20 transition-all duration-500"></div>
+                        
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_30px_rgba(99,102,241,0.15)] group-hover:shadow-[0_0_50px_rgba(99,102,241,0.3)]">
+                            <i class="fas fa-brain text-3xl text-indigo-400"></i>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white mb-4 relative z-10">Intelligence Asymétrique</h3>
+                        <p class="text-gray-400 leading-relaxed text-base relative z-10">
+                            Accédez à des stratégies de croissance non-conventionnelles. Nous analysons les failles des algorithmes et la psychologie des foules pour vous donner un avantage déloyal immédiat sur vos concurrents.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group relative rounded-3xl bg-gradient-to-b from-white/10 to-white/0 p-px hover:from-emerald-500/50 transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
+                    <div class="relative h-full bg-[#050505] rounded-[23px] p-8 md:p-10 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-600/10 blur-[80px] rounded-full -mr-20 -mt-20 group-hover:bg-emerald-600/20 transition-all duration-500"></div>
+                        
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_30px_rgba(16,185,129,0.15)] group-hover:shadow-[0_0_50px_rgba(16,185,129,0.3)]">
+                            <i class="fas fa-microchip text-3xl text-emerald-400"></i>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white mb-4 relative z-10">Automatisation Totale</h3>
+                        <p class="text-gray-400 leading-relaxed text-base relative z-10">
+                            Ne perdez plus votre temps à exécuter. Nos scripts et prompts "God Mode" transforment Gemini en une armée d'employés virtuels gratuits. Automatisez la création, la prospection et la vente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER SECTION (ID ajoutée pour le scroll) -->
+    <section id="checkout-section" class="py-32 px-4 text-center">
+        <div class="max-w-2xl mx-auto">
+            <div class="inline-block mb-6 px-4 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest">
+                Offre Limitée -75%
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-white">Sécuriser l'Avantage.</h2>
+            <div class="bg-[#050505] rounded-3xl p-1 md:p-1 border border-white/10 shadow-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 z-20">
+                    <div class="w-16 h-16 rounded-full bg-red-600 text-white flex flex-col items-center justify-center font-bold text-xs shadow-lg transform rotate-12 group-hover:rotate-0 transition-transform">
+                        <span>SAVE</span>
+                        <span class="text-lg">75%</span>
+                    </div>
+                </div>
+
+                <div class="bg-black/80 rounded-[22px] p-8 md:p-12 border border-white/5 relative z-10">
+                    
+                    <!-- Price -->
+                    <div class="flex justify-center items-center gap-4 mb-2">
+                        <span class="text-gray-600 line-through text-xl decoration-gray-600/50 font-medium">199€</span>
+                        <span class="text-7xl font-black text-white tracking-tighter">49,99€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-8">Paiement unique • Accès à vie</p>
+
+                    <ul class="text-left space-y-6 mb-12 text-gray-300 max-w-sm mx-auto">
+                        <li class="flex items-center gap-4 group">
+                          <div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20 shrink-0 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                              <i class="fas fa-book text-sm"></i>
+                          </div> 
+                          <div>
+                              <span class="font-bold text-white block">Le Manuscrit Stratégique</span>
+                              <span class="text-xs text-gray-500">150+ pages de méthodes applicables.</span>
+                          </div>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                          <div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20 shrink-0 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                              <i class="fas fa-database text-sm"></i>
+                          </div> 
+                          <div>
+                              <span class="font-bold text-white block">Database 50 Prompts <span class="bg-emerald-500/20 text-emerald-400 text-[9px] px-1.5 py-0.5 rounded ml-2">BONUS</span></span>
+                              <span class="text-xs text-gray-500">Copier-coller pour automatiser.</span>
+                          </div>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                          <div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20 shrink-0 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                              <i class="fas fa-users text-sm"></i>
+                          </div> 
+                          <div>
+                              <span class="font-bold text-white block">Accès Réseau Privé <span class="bg-emerald-500/20 text-emerald-400 text-[9px] px-1.5 py-0.5 rounded ml-2">VIP</span></span>
+                              <span class="text-xs text-gray-500">Accès direct aux fondateurs.</span>
+                          </div>
+                        </li>
+                    </ul>
+
+                    <!-- ICI VOTRE LIEN STRIPE -->
+                    <a href="https://votre-lien-stripe.com" class="block w-full bg-white text-black font-bold text-lg py-4 rounded-xl hover:bg-gray-100 transition-all transform hover:scale-[1.01] shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                        Obtenir ELA maintenant
+                    </a>
+                    
+                    <div class="mt-6 flex justify-center gap-5 text-[10px] text-gray-500 font-medium uppercase tracking-wider items-center">
+                        <i class="fab fa-stripe text-3xl opacity-50 grayscale"></i>
+                        <span class="w-1 h-1 bg-gray-700 rounded-full"></span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-gray-400"></i> Garantie 30 Jours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-center border-t border-white/5 text-gray-600 text-sm mt-auto bg-black">
+        <p class="mb-4">&copy; 2025 ELA. Tous droits réservés.</p>
+        <div class="flex justify-center gap-6 mb-6">
+            <a href="#" class="hover:text-white transition-colors">Mentions Légales</a>
+            <a href="mailto:contact@ela-system.com" class="hover:text-white transition-colors">Support</a>
+        </div>
+        <div class="flex justify-center gap-4 text-gray-500 opacity-50">
+           <i class="fab fa-stripe text-2xl"></i>
+           <i class="fab fa-cc-visa text-2xl"></i>
+           <i class="fab fa-cc-mastercard text-2xl"></i>
+        </div>
+    </footer>
+
+    <!-- Logiciel JS (Menu Mobile) -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        const links = document.querySelectorAll('.mobile-link');
+        let isOpen = false;
+
+        function toggleMenu() {
+            isOpen = !isOpen;
+            if (isOpen) {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                menu.classList.add('opacity-100', 'pointer-events-auto');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                menu.classList.remove('opacity-100', 'pointer-events-auto');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Fermer le menu quand on clique sur un lien
+        links.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+</html>
